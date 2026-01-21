@@ -1,12 +1,16 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, HTMLMotionProps } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps {
     variant?: "primary" | "secondary" | "ghost";
     size?: "sm" | "md" | "lg";
     children: React.ReactNode;
+    className?: string;
+    type?: "button" | "submit" | "reset";
+    disabled?: boolean;
+    onClick?: () => void;
 }
 
 export function Button({
@@ -14,7 +18,9 @@ export function Button({
     size = "md",
     className,
     children,
-    ...props
+    type = "button",
+    disabled,
+    onClick,
 }: ButtonProps) {
     const baseStyles =
         "rounded-full font-medium transition-all duration-300 cursor-pointer inline-flex items-center justify-center gap-2";
@@ -35,10 +41,12 @@ export function Button({
 
     return (
         <motion.button
+            type={type}
+            disabled={disabled}
+            onClick={onClick}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             className={cn(baseStyles, variants[variant], sizes[size], className)}
-            {...props}
         >
             {children}
         </motion.button>

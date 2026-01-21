@@ -119,17 +119,9 @@ export function CTASection() {
                         className="font-display text-4xl md:text-5xl font-bold tracking-tight relative z-10"
                         whileHover={{ scale: 1.02 }}
                     >
-                        <motion.span
-                            initial={{ opacity: 1 }}
-                            whileHover={{
-                                background: "linear-gradient(90deg, #fff, #7C3AED, #2563EB, #fff)",
-                                backgroundClip: "text",
-                                WebkitBackgroundClip: "text",
-                                color: "transparent"
-                            }}
-                        >
+                        <span className="hover:text-primary transition-colors">
                             Ready to Build
-                        </motion.span>
+                        </span>
                         <br />
                         <motion.span
                             className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary"

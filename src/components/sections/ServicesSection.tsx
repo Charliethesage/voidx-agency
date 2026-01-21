@@ -52,7 +52,7 @@ const itemVariants = {
         opacity: 1,
         y: 0,
         rotateX: 0,
-        transition: { type: "spring", stiffness: 100 }
+        transition: { type: "spring" as const, stiffness: 100 }
     },
 };
 
@@ -151,17 +151,9 @@ export function ServicesSection() {
                         whileHover={{ scale: 1.02 }}
                         transition={{ type: "spring", stiffness: 300 }}
                     >
-                        <motion.span
-                            className="inline-block"
-                            whileHover={{
-                                background: "linear-gradient(90deg, #7C3AED, #2563EB, #7C3AED)",
-                                backgroundClip: "text",
-                                WebkitBackgroundClip: "text",
-                                color: "transparent"
-                            }}
-                        >
+                        <span className="hover:text-primary transition-colors">
                             Services Built for Scale
-                        </motion.span>
+                        </span>
                     </motion.h2>
                     <motion.p
                         className="text-white/50 mt-4 max-w-xl mx-auto"
